@@ -549,7 +549,8 @@ button {
     border-color 0.25s ease;
 }
 
-.course-card:hover {
+.course-card:hover,
+.course-card:focus-visible {
   transform: translateY(-5px);
 
   box-shadow: var(--shadow);
@@ -630,7 +631,8 @@ button {
   transition: transform 0.2s ease;
 }
 
-.course-link:hover {
+.course-card:hover .course-link,
+.course-card:focus-visible .course-link {
   transform: translateX(4px);
 }
 

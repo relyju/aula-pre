@@ -654,9 +654,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ELEMENTOS PRINCIPALES
   // ==========================================
 
-  const courseLinks =
-    document.querySelectorAll(".course-link");
-
   const main = document.querySelector("main");
 
   if (!main) {
@@ -681,9 +678,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
 
   function scrollToView(element) {
+    const header = document.querySelector(".navbar");
+    const headerHeight = header?.getBoundingClientRect().height ?? 0;
+
     window.scrollTo({
-      top: element.offsetTop - 70,
-      behavior: "smooth"
+      top: window.scrollY + element.getBoundingClientRect().top - headerHeight,
+      behavior: "instant"
     });
   }
 
@@ -1015,28 +1015,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     scrollToView(view);
   }
-
-
-  // ==========================================
-  // ABRIR CURSOS DESDE LAS TARJETAS
-  // ==========================================
-
-  courseLinks.forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-
-      const card = link.closest(".course-card");
-
-      const name = card
-        ?.querySelector("h3")
-        ?.textContent
-        .trim();
-
-      if (name && courses[name]) {
-        navigateCourse(name);
-      }
-    });
-  });
 
 
   // ==========================================
