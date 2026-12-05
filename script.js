@@ -671,6 +671,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   view.hidden = true;
+  document.getElementById("course-summary").textContent = `${Object.keys(courses).length} cursos disponibles`;
 
 
   // ==========================================
@@ -939,6 +940,20 @@ document.addEventListener("DOMContentLoaded", () => {
   // MOSTRAR LOS VIDEOS DE UN TEMA
   // ==========================================
 
+  function lessonPath(courseName, moduleNumber, title) {
+    const coursePath = `#curso/${encodeURIComponent(courseName)}`;
+
+    return `
+      <nav class="lesson-path" aria-label="Ruta de estudio">
+        <ol>
+          <li><a href="${coursePath}">${courseName}</a></li>
+          <li><a href="${coursePath}/${moduleNumber}">Módulo ${moduleNumber}</a></li>
+          <li aria-current="page">${title}</li>
+        </ol>
+      </nav>
+    `;
+  }
+
   function showTopic(courseName, moduleNumber, topicIndex) {
     const course = courses[courseName];
 
@@ -953,29 +968,13 @@ document.addEventListener("DOMContentLoaded", () => {
     view.innerHTML = `
       <div class="course-view-inner">
 
-        <button class="back-button" id="back-module">
-          ← Volver al módulo
-        </button>
-
-        <span class="eyebrow">
-          ${courseName.toUpperCase()} · MÓDULO ${moduleNumber}
-        </span>
-
+        ${lessonPath(courseName, moduleNumber, topic.title)}
         <h2>${topic.title}</h2>
-
-        <p class="course-view-intro">
-          Reproduce las clases y avanza a tu propio ritmo.
-        </p>
 
         ${renderVideoList(topic.videos)}
 
       </div>
     `;
-
-    view.querySelector("#back-module")
-      .addEventListener("click", () => {
-        navigateCourse(courseName, moduleNumber);
-      });
 
     scrollToView(view);
   }
@@ -995,23 +994,13 @@ document.addEventListener("DOMContentLoaded", () => {
     view.innerHTML = `
       <div class="course-view-inner">
 
-        <button class="back-button" id="back-module-review">
-          ← Volver al módulo
-        </button>
-
-        <span class="eyebrow">${courseName.toUpperCase()}</span>
-
+        ${lessonPath(courseName, moduleNumber, "Repaso")}
         <h2>Repaso del módulo</h2>
 
         ${renderVideoList(course.review, "Repaso")}
 
       </div>
     `;
-
-    view.querySelector("#back-module-review")
-      .addEventListener("click", () => {
-        navigateCourse(courseName, moduleNumber);
-      });
 
     scrollToView(view);
   }
@@ -1049,6 +1038,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const moduleNumber = Number(moduleId);
         const topics = course.modules[moduleNumber];
 
+        view.dataset.course = courseName;
         hideHomeSections();
 
         if (!topics?.length) {
