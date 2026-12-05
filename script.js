@@ -758,20 +758,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // VOLVER A LOS CURSOS
   // ==========================================
 
-  function showCourses() {
+  function showHome(sectionId) {
     view.hidden = true;
+    view.replaceChildren();
     showHomeSections();
 
-    const section = document.querySelector(".courses");
-
-    if (section) {
-      window.scrollTo({
-        top: section.offsetTop - 70,
-        behavior: "smooth"
-      });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    const section = document.getElementById(sectionId);
+    if (section) scrollToView(section);
   }
 
 
@@ -784,7 +777,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!course) return;
 
-    hideHomeSections();
     view.hidden = false;
 
     view.innerHTML = `
@@ -829,7 +821,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     view.querySelector("#back-home")
-      .addEventListener("click", showCourses);
+      .addEventListener("click", () => navigate("cursos"));
 
     view.querySelectorAll(".module-card")
       .forEach(card => {
@@ -837,7 +829,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const moduleNumber = Number(card.dataset.module);
 
           if ((course.modules[moduleNumber] || []).length > 0) {
-            showModule(courseName, moduleNumber);
+            navigateCourse(courseName, moduleNumber);
           }
         });
       });
@@ -917,13 +909,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     view.querySelector("#back-course")
       .addEventListener("click", () => {
-        showCourse(courseName);
+        navigateCourse(courseName);
       });
 
     view.querySelectorAll(".topic-card")
       .forEach(card => {
         card.addEventListener("click", () => {
-          showTopic(
+          navigateCourse(
             courseName,
             moduleNumber,
             Number(card.dataset.topic)
@@ -935,7 +927,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (reviewButton) {
       reviewButton.addEventListener("click", () => {
-        showReview(courseName, moduleNumber);
+        navigateCourse(courseName, moduleNumber, "repaso");
       });
     }
 
@@ -982,7 +974,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     view.querySelector("#back-module")
       .addEventListener("click", () => {
-        showModule(courseName, moduleNumber);
+        navigateCourse(courseName, moduleNumber);
       });
 
     scrollToView(view);
@@ -1018,7 +1010,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     view.querySelector("#back-module-review")
       .addEventListener("click", () => {
-        showModule(courseName, moduleNumber);
+        navigateCourse(courseName, moduleNumber);
       });
 
     scrollToView(view);
@@ -1041,7 +1033,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .trim();
 
       if (name && courses[name]) {
-        showCourse(name);
+        navigateCourse(name);
       }
     });
   });
@@ -1051,33 +1043,69 @@ document.addEventListener("DOMContentLoaded", () => {
   // NAVEGACIÓN POR ANCLAS
   // ==========================================
 
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-      // Evita que el enlace de un curso ejecute dos acciones.
-      if (link.classList.contains("course-link")) return;
+  function navigate(fragment) {
+    window.location.hash = fragment;
+  }
 
-      const targetId = link.getAttribute("href");
+  function navigateCourse(courseName, ...parts) {
+    navigate(["curso", encodeURIComponent(courseName), ...parts].join("/"));
+  }
 
-      if (!targetId || targetId === "#") return;
+  function renderLocation() {
+    const fragment = window.location.hash.slice(1);
 
-      let target;
+    if (["", "inicio", "cursos", "nosotros"].includes(fragment)) {
+      showHome(fragment);
+      return;
+    }
 
-      try {
-        target = document.querySelector(targetId);
-      } catch (error) {
+    const match = /^curso\/([^/]+)(?:\/([1-4])(?:\/(repaso|0|[1-9][0-9]*))?)?$/.exec(fragment);
+    if (match) {
+      const [, encodedName, moduleId, topicId] = match;
+      const courseName = Object.keys(courses).find(
+        name => encodeURIComponent(name) === encodedName
+      );
+
+      if (courseName) {
+        const course = courses[courseName];
+        const moduleNumber = Number(moduleId);
+        const topics = course.modules[moduleNumber];
+
+        hideHomeSections();
+
+        if (!topics?.length) {
+          showCourse(courseName);
+        } else if (topicId === "repaso" && moduleNumber === 2 && course.review.length) {
+          showReview(courseName, moduleNumber);
+        } else if (topicId !== undefined && topics[Number(topicId)]) {
+          showTopic(courseName, moduleNumber, Number(topicId));
+        } else {
+          showModule(courseName, moduleNumber);
+        }
         return;
       }
+    }
 
-      if (!target) return;
+    showHome("inicio");
+  }
 
-      event.preventDefault();
+  document.querySelectorAll('a[href="#inicio"], a[href="#cursos"], a[href="#nosotros"]')
+    .forEach(link => {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+        event.preventDefault();
+        const fragment = link.hash.slice(1);
+        if (link.hash === window.location.hash) {
+          showHome(fragment);
+        } else {
+          navigate(fragment);
+        }
       });
     });
-  });
+
+  window.addEventListener("hashchange", renderLocation);
+  renderLocation();
 
 
   // ==========================================

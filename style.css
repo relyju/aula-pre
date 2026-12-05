@@ -778,6 +778,9 @@ footer small {
   background: var(--background);
 }
 
+.hero[hidden],
+.courses[hidden],
+.about[hidden],
 #course-view[hidden] {
   display: none;
 }
