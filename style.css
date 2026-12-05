@@ -1072,7 +1072,6 @@ button.topic-card small {
 
   gap: clamp(16px, 3vw, 28px);
 
-  max-width: 880px;
   margin-top: 24px;
 }
 
