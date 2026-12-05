@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seis cursos gratuitos de preparación preuniversitaria con módulos, clases en video y repasos.">
+<title>Aula Pre · Preparación preuniversitaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080c17;
+  --card-bg: #11182a;
+  --text: #f3f5ff;
+  --muted: #aebbd2;
+  --line: #28344e;
+  --mint: #a5f8df;
+  --display: "Space Grotesk", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.6 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--mint); outline-offset: 5px; }
+.shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.navbar { position: sticky; top: 0; z-index: 2; background: #080c17ee; border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+.navbar .shell, footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 17px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.2rem var(--display); }
+.mark { display: grid; place-items: center; width: 36px; height: 36px; color: var(--bg); background: var(--mint); border-radius: 10px; }
+.navbar nav { display: flex; gap: clamp(14px, 4vw, 38px); font-size: .9rem; color: var(--muted); }
+.navbar a:hover, footer a:hover { color: var(--mint); }
+.hero { overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 77% 50%, #1b2356, transparent 57%), var(--bg); }
+.hero .shell { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding-block: clamp(60px, 9vw, 110px); gap: 30px; }
+.eyebrow { display: block; color: var(--mint); font: 600 .76rem var(--display); letter-spacing: .14em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; letter-spacing: -.04em; margin: 0; }
+h1 { font-size: clamp(3rem, 6.8vw, 6rem); margin-top: 18px; }
+h1 span { color: var(--mint); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); }
+h3 { font-size: 1.45rem; }
+p { color: var(--muted); }
+.hero p { max-width: 42ch; margin: 24px 0 30px; }
+.cta { display: inline-block; background: var(--mint); color: var(--bg); padding: 13px 19px; font-weight: 700; border-radius: 10px; }
+.cta:hover { background: #d2fff2; }
+.orbit { position: relative; width: min(100%, 390px); aspect-ratio: 1; margin: auto; display: grid; place-items: center; }
+.orbit::before, .orbit::after { content: ""; position: absolute; inset: 13%; border-radius: 50%; border: 1px solid #a795ff70; transform: rotate(-32deg) scaleY(.43); }
+.orbit::after { border-color: #a5f8dfa0; transform: rotate(35deg) scaleY(.6); }
+.planet { width: 59%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #c4b4ff; background: repeating-linear-gradient(0deg, transparent 0 12px, #b768f32b 13px 14px), radial-gradient(circle at 34% 27%, #bfa8ff, #5a4cb3 27%, #262259 55%, #0c1023 78%); box-shadow: 0 0 64px #8372ff54; }
+.orbit i { position: absolute; width: 8px; height: 8px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 15px var(--mint); top: 29%; left: 20%; }
+.orbit i + i { top: 73%; left: 78%; background: #c4b4ff; }
+.courses, .course-view, .about { padding-block: clamp(50px, 7vw, 86px); scroll-margin-top: 75px; }
+.catalog-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+#course-summary { color: var(--muted); }
+.course-grid, .module-grid, .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 15px; }
+.course-card, .module-card, .topic-card, .review-card, .video-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 15px; padding: 22px; }
+.course-card { display: flex; flex-direction: column; align-items: flex-start; }
+.course-card:hover, .module-card:not(:disabled):hover, .topic-card:hover { border-color: var(--accent, var(--mint)); background: #17213a; }
+.course-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; color: var(--accent); font: 600 1.4rem var(--display); margin-bottom: 17px; }
+.course-card p { font-size: .91rem; margin: 10px 0 18px; }
+.course-link, .youtube-link, .lesson-path a { color: var(--mint); }
+.course-link { margin-top: auto; font-size: .87rem; font-weight: 600; }
+.about { border-top: 1px solid var(--line); }
+.about p { max-width: 56ch; margin-bottom: 0; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.course-view { width: min(1120px, calc(100% - 48px)); margin-inline: auto; min-height: 65vh; }
+.course-view h2 { margin: 8px 0 20px; }
+.course-view-intro { margin-bottom: 25px; }
+.back-button, .review-button { border: 1px solid var(--line); border-radius: 8px; background: var(--card-bg); color: var(--mint); padding: 8px 13px; cursor: pointer; }
+.back-button { margin-bottom: 25px; }
+.module-card, .topic-card { text-align: left; cursor: pointer; }
+.module-card *, .topic-card *, .review-card strong { display: block; }
+.module-card span, .topic-card span, .topic-card small, .video-number { color: var(--muted); font-size: .85rem; }
+.module-card strong, .topic-card strong { margin-block: 6px; }
+.review-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+.lesson-path ol { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.lesson-path li + li::before { content: "/"; margin-right: 10px; color: var(--muted); }
+.video-list { display: grid; gap: 18px; max-width: 850px; }
+.video-frame { aspect-ratio: 16 / 9; margin-block: 12px; }
+.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 640px) {
+  .shell, .course-view { width: calc(100% - 32px); }
+  .hero .shell { grid-template-columns: 1fr; gap: 10px; padding-bottom: 26px; }
+  .orbit { width: min(210px, 67%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-card { transition: none !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <div class="shell">
+    <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">A</span>Aula Pre</a>
+    <nav aria-label="Navegación principal"><a href="#cursos">Cursos</a><a href="#nosotros">Sobre Aula Pre</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="shell">
+      <div>
+        <div class="eyebrow">Preparación preuniversitaria</div>
+        <h1>Prepárate para <span>tu ingreso.</span></h1>
+        <p>Estudia a tu ritmo con clases en video y repasos para tu examen de admisión.</p>
+        <a class="cta" href="#cursos">Explorar cursos <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="orbit" aria-hidden="true"><div class="planet"></div><i></i><i></i></div>
+    </div>
+  </section>
+  <section class="courses shell" id="cursos" aria-labelledby="catalogo">
+    <div class="catalog-title"><h2 id="catalogo">Cursos</h2><span id="course-summary">6 cursos disponibles</span></div>
+    <div class="course-grid">
+      <a class="course-card" href="#curso/%C3%81lgebra" style="--accent:#a795ff">
+        <span class="course-icon" aria-hidden="true">∑</span>
+        <h3>Álgebra</h3>
+        <p>Ecuaciones, polinomios, productos notables y resolución de problemas.</p>
+        <span class="course-link">Ver curso <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="course-card" href="#curso/Aritm%C3%A9tica" style="--accent:#76e6ff">
+        <span class="course-icon" aria-hidden="true">÷</span>
+        <h3>Aritmética</h3>
+        <p>Números, operaciones, proporciones, porcentajes y razonamiento.</p>
+        <span class="course-link">Ver curso <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="course-card" href="#curso/Geometr%C3%ADa" style="--accent:#9cebba">
+        <span class="course-icon" aria-hidden="true">△</span>
+        <h3>Geometría</h3>
+        <p>Ángulos, triángulos, figuras geométricas y relaciones.</p>
+        <span class="course-link">Ver curso <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="course-card" href="#curso/F%C3%ADsica" style="--accent:#ffd899">
+        <span class="course-icon" aria-hidden="true">↗</span>
+        <h3>Física</h3>
+        <p>Movimiento, fuerzas, energía y resolución de problemas.</p>
+        <span class="course-link">Ver curso <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="course-card" href="#curso/Qu%C3%ADmica" style="--accent:#f3a1dc">
+        <span class="course-icon" aria-hidden="true">⚗</span>
+        <h3>Química</h3>
+        <p>Materia, estructura atómica, enlaces y reacciones.</p>
+        <span class="course-link">Ver curso <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="course-card" href="#curso/Comunicaci%C3%B3n" style="--accent:#a8baff">
+        <span class="course-icon" aria-hidden="true">Aa</span>
+        <h3>Comunicación</h3>
+        <p>Lenguaje, comprensión lectora y razonamiento verbal.</p>
+        <span class="course-link">Ver curso <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+  <section class="about shell" id="nosotros" aria-labelledby="sobre">
+    <h2 id="sobre">Sobre Aula Pre</h2>
+    <p>Aula Pre reúne materiales gratuitos de preparación preuniversitaria. Elige un curso, abre un módulo y estudia los temas en el orden que necesites.</p>
+  </section>
+</main>
+<footer><div class="shell"><span>Aula Pre</span><a href="../">Ir a la página original ↗</a></div></footer>
+<script src="../script.js?v=20261205.3"></script>
+</body>
+</html>
