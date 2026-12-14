@@ -12,8 +12,10 @@
   <title>Aula Pre | Aprende. Practica. Ingresa.</title>
 
   <link rel="icon" type="image/svg+xml" href="r1.svg">
-  <script src="tema.js?v=1"></script>
+  <script src="tema.js?v=onda1"></script>
   <link rel="stylesheet" href="style.css?v=movimiento1">
+  <link rel="stylesheet" href="efectos.css?v=1">
+  <script defer src="efectos.js?v=1"></script>
 </head>
 
 <body>
@@ -55,6 +57,7 @@
     <section class="hero" id="inicio">
 
       <div class="math-sky" aria-hidden="true">
+        <canvas id="constellation"></canvas>
         <span>∑</span><span>π</span><span>√x</span>
         <span>∞</span><span>Δ</span><span>∫</span>
       </div>
@@ -213,7 +216,8 @@
 
         <a class="course-card" href="#curso/Aritm%C3%A9tica" data-course="Aritmética">
           <svg class="course-art" viewBox="0 0 160 84" aria-hidden="true" focusable="false">
-            <path d="M17 62h130m-129 0 7-5m-7 5 7 5m122-5-7-5m7 5-7 5M38 55v14m22-12v10m22-12v14m22-12v10m22-12v14"/><path d="M32 32h20"/><text x="38" y="27" font-size="14">3</text><text x="38" y="48" font-size="14">4</text><text x="72" y="42">25%</text>
+            <path d="M17 62h130m-129 0 7-5m-7 5 7 5m122-5-7-5m7 5-7 5M38 55v14m22-12v10m22-12v14m22-12v10m22-12v14"/><path d="M32 32h20"/><text x="38" y="27" font-size="14" class="percent">1</text><text x="38" y="27" font-size="14" class="alternate">3</text><text x="38" y="48" font-size="14">4</text><text x="72" y="42" class="percent">25%</text>
+            <text x="72" y="42" class="alternate">75%</text>
           </svg>
 
           <div class="course-icon">
@@ -294,7 +298,7 @@
 
         <a class="course-card" href="#curso/Qu%C3%ADmica" data-course="Química">
           <svg class="course-art" viewBox="0 0 160 84" aria-hidden="true" focusable="false">
-            <rect x="22" y="23" width="33" height="35" rx="5"/><text x="29" y="47">H</text><path d="m100 40-21 18m28-18 21 18"/><circle cx="104" cy="32" r="12"/><circle cx="76" cy="61" r="7"/><circle cx="132" cy="61" r="7"/><text x="98" y="37" font-size="13">O</text>
+            <rect x="22" y="23" width="33" height="35" rx="5"/><text x="29" y="47">H</text><g class="molecule"><path d="m100 40-21 18m28-18 21 18"/><circle cx="104" cy="32" r="12"/><circle cx="76" cy="61" r="7"/><circle cx="132" cy="61" r="7"/><text x="98" y="37" font-size="13">O</text></g>
           </svg>
 
           <div class="course-icon">

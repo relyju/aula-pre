@@ -1,0 +1,78 @@
+/* Superficies de cristal */
+@supports (backdrop-filter: blur(12px)) {
+  .navbar, .study-card, .feature-item {
+    background-color: color-mix(in srgb, var(--white) 78%, transparent);
+    backdrop-filter: blur(18px) saturate(135%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 8px 26px rgb(15 23 42 / .055);
+  }
+  .navbar { background-color: color-mix(in srgb, var(--white) 87%, transparent); }
+}
+#constellation { display: block; width: 100%; height: 100%; }
+.course-art .alternate { opacity: 0; }
+@property --orbit {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes orbit { to { --orbit: 360deg; } }
+@keyframes revealTheme {
+  from { clip-path: circle(0 at var(--theme-origin)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes count { 0%, 49%, 100% { opacity: 1; } 50%, 99% { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 360; } to { stroke-dashoffset: 0; } }
+@keyframes wave { to { transform: translateY(-7px) scaleY(.76); } }
+@keyframes drift { to { stroke-dashoffset: -36; } }
+@keyframes rotateMolecule { to { transform: rotate(360deg); } }
+@keyframes pen { 50% { transform: translate(-10px, 2px); } }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) { animation: revealTheme .52s cubic-bezier(.22,.7,.2,1) both; }
+  .course-card {
+    transform-style: preserve-3d;
+    transition: transform .18s ease-out, box-shadow .25s, border-color .25s;
+  }
+  .course-card:is(:hover,:focus-visible) {
+    transform: perspective(950px) translateY(-4px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  }
+  .course-card:is(:hover,:focus-visible) .course-icon { transform: translateZ(22px) rotate(-5deg); }
+  .course-card:is(:hover,:focus-visible) .course-art { transform: translateZ(13px) scale(1.04); }
+  @supports (mask-composite: exclude) {
+  .course-card:is(:hover,:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 2px;
+    pointer-events: none;
+    background: conic-gradient(from var(--orbit), transparent 65%, var(--course-accent) 90%, transparent);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: orbit 2.4s linear infinite;
+  }
+  }
+  .course-card:is(:hover,:focus-visible) .course-art text { transform-box: fill-box; }
+  [data-course="Álgebra"]:is(:hover,:focus-visible) .course-art text { animation: write .72s steps(7) both; }
+  [data-course="Álgebra"]:is(:hover,:focus-visible) .course-art text:last-child { animation-delay: .32s; }
+  .course-card:is(:hover,:focus-visible) .percent { animation: count 2.4s steps(1) infinite; }
+  .course-card:is(:hover,:focus-visible) .alternate { animation: count 2.4s steps(1) -1.2s infinite; }
+  [data-course="Geometría"]:is(:hover,:focus-visible) .course-art path {
+    stroke-dasharray: 360;
+    animation: draw 1.25s ease-out both;
+  }
+  [data-course="Física"]:is(:hover,:focus-visible) .course-art path:nth-child(2) {
+    transform-origin: center;
+    animation: wave .85s ease-in-out infinite alternate;
+  }
+  [data-course="Física"]:is(:hover,:focus-visible) .course-art path:nth-child(3) { animation: drift 1.5s linear infinite; }
+  .course-card:is(:hover,:focus-visible) .molecule {
+    transform-origin: 104px 42px;
+    animation: rotateMolecule 5s linear infinite;
+  }
+  [data-course="Comunicación"]:is(:hover,:focus-visible) .course-art text { animation: write .85s steps(6) both; }
+  [data-course="Comunicación"]:is(:hover,:focus-visible) .course-art path { animation: pen 1.5s ease-in-out; }
+}
