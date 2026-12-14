@@ -6,7 +6,7 @@
   --text: #172033;
   --muted: #64748b;
 
-  --background: #f8fafc;
+  --background: var(--background);
   --white: #ffffff;
 
   --border: #e2e8f0;
@@ -70,7 +70,7 @@ button {
   align-items: center;
   justify-content: space-between;
 
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--nav-surface, rgba(255, 255, 255, 0.94));
 
   backdrop-filter: blur(14px);
 
@@ -98,7 +98,7 @@ button {
 
   border-radius: 11px;
 
-  background: var(--blue);
+  background: var(--action, var(--blue));
   color: white;
 
   font-size: 20px;
@@ -111,7 +111,7 @@ button {
   display: flex;
   gap: 30px;
 
-  color: #475569;
+  color: var(--nav-text, #475569);
 
   font-size: 15px;
   font-weight: 600;
@@ -131,7 +131,7 @@ button {
 .nav-button {
   padding: 10px 18px;
 
-  background: var(--blue);
+  background: var(--action, var(--blue));
   color: white;
 
   border-radius: 10px;
@@ -145,7 +145,7 @@ button {
 }
 
 .nav-button:hover {
-  background: var(--blue-dark);
+  background: var(--action-hover, var(--blue-dark));
   transform: translateY(-1px);
 }
 
@@ -171,7 +171,7 @@ button {
   background:
     radial-gradient(
       circle at 85% 20%,
-      #dbeafe 0,
+      var(--hero-glow, #dbeafe) 0,
       transparent 35%
     );
 }
@@ -247,7 +247,7 @@ button {
 }
 
 .button-primary {
-  background: var(--blue);
+  background: var(--action, var(--blue));
   color: white;
 
   box-shadow:
@@ -260,7 +260,7 @@ button {
 }
 
 .button-secondary {
-  background: white;
+  background: var(--white);
   border: 1px solid var(--border);
 }
 
@@ -272,7 +272,7 @@ button {
 .study-card {
   padding: 27px;
 
-  background: white;
+  background: var(--white);
 
   border: 1px solid var(--border);
 
@@ -359,7 +359,7 @@ button {
 .subject-item:hover {
   transform: translateX(4px);
 
-  background: #f1f5f9;
+  background: var(--surface-hover, #f1f5f9);
 }
 
 .subject-item strong {
@@ -390,7 +390,7 @@ button {
   border-radius: 11px;
 
   color: white;
-  background: var(--course-accent, var(--blue));
+  background: var(--course-fill, var(--course-accent, var(--blue)));
 
   font-weight: 800;
 
@@ -450,7 +450,7 @@ button {
    ========================================= */
 
 .courses {
-  background: white;
+  background: var(--white);
 }
 
 .course-grid {
@@ -472,7 +472,7 @@ button {
 
   border-radius: 18px;
 
-  background: white;
+  background: var(--white);
 
   transition:
     transform 0.25s ease,
@@ -504,7 +504,7 @@ button {
 
   border-radius: 14px;
 
-  background: color-mix(in srgb, var(--course-accent, var(--blue)) 11%, white);
+  background: color-mix(in srgb, var(--course-accent, var(--blue)) 11%, var(--white));
 
   color: var(--course-accent, var(--blue));
 
@@ -605,7 +605,7 @@ button {
 
   padding: 20px;
 
-  background: white;
+  background: var(--white);
 
   border: 1px solid var(--border);
 
@@ -867,7 +867,7 @@ button.module-card {
 button.module-card:hover {
   transform: translateY(-4px);
 
-  border-color: #bfdbfe;
+  border-color: var(--border-accent, #bfdbfe);
 
   box-shadow: var(--shadow);
 }
@@ -893,13 +893,13 @@ button.module-card strong {
 }
 
 button.module-card.module-active {
-  border-color: color-mix(in srgb, var(--course-accent, var(--blue)) 40%, white);
+  border-color: color-mix(in srgb, var(--course-accent, var(--blue)) 40%, var(--white));
 
   background:
     linear-gradient(
       135deg,
-      #ffffff 0%,
-      color-mix(in srgb, var(--course-accent, var(--blue)) 9%, white) 100%
+      var(--white) 0%,
+      color-mix(in srgb, var(--course-accent, var(--blue)) 9%, var(--white)) 100%
     );
 }
 
@@ -979,7 +979,7 @@ button.topic-card {
 button.topic-card:hover {
   transform: translateY(-4px);
 
-  border-color: color-mix(in srgb, var(--course-accent, var(--blue)) 40%, white);
+  border-color: color-mix(in srgb, var(--course-accent, var(--blue)) 40%, var(--white));
 
   box-shadow: var(--shadow);
 }
@@ -1167,7 +1167,7 @@ button.topic-card small {
   background: var(--blue-light);
 
   border:
-    1px solid #bfdbfe;
+    1px solid var(--border-accent, #bfdbfe);
 
   border-radius: 18px;
 }
@@ -1196,7 +1196,7 @@ button.review-button {
 
   border-radius: 10px;
 
-  background: var(--blue);
+  background: var(--action, var(--blue));
 
   color: white;
 
@@ -1216,7 +1216,7 @@ button.review-button {
 }
 
 button.review-button:hover {
-  background: var(--blue-dark);
+  background: var(--action-hover, var(--blue-dark));
 
   transform: translateY(-2px);
 }
@@ -1426,4 +1426,52 @@ button.review-button:hover {
   button.topic-card {
     padding: 18px;
   }
+}
+
+/* Apariencia */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101725;
+  --white: #182235;
+  --text: #f0f5ff;
+  --muted: #b0bfd4;
+  --border: #34425b;
+  --border-accent: #4e6b99;
+  --blue: #93baff;
+  --blue-dark: #caddff;
+  --blue-light: #24395c;
+  --action: #2859ba;
+  --action-hover: #214aa3;
+  --nav-surface: rgba(16, 23, 37, .96);
+  --nav-text: #c3d1e5;
+  --hero-glow: #203658;
+  --surface-hover: #22314a;
+  --shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+[data-theme="dark"] [data-course="Álgebra"] { --course-accent: #a8baff; --course-fill: #304f9e; }
+[data-theme="dark"] [data-course="Aritmética"] { --course-accent: #78e0c9; --course-fill: #08695b; }
+[data-theme="dark"] [data-course="Geometría"] { --course-accent: #ffada1; --course-fill: #a43b32; }
+[data-theme="dark"] [data-course="Física"] { --course-accent: #d4b3ff; --course-fill: #674398; }
+[data-theme="dark"] [data-course="Química"] { --course-accent: #b6dc93; --course-fill: #416a22; }
+[data-theme="dark"] [data-course="Comunicación"] { --course-accent: #ffc091; --course-fill: #9a4818; }
+
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+#theme-toggle {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 23px;
+  line-height: 1;
+}
+#theme-toggle:hover { background: var(--blue-light); }
+.theme-sun, [data-theme="dark"] .theme-moon { display: none; }
+[data-theme="dark"] .theme-sun { display: inline; }
+@media (max-width: 360px) {
+  .navbar .logo { gap: 7px; font-size: 18px; }
+  .nav-actions { gap: 5px; }
 }
