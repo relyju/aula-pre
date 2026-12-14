@@ -1078,51 +1078,31 @@ document.addEventListener("DOMContentLoaded", () => {
   // ANIMACIONES DE LAS TARJETAS INICIALES
   // ==========================================
 
-  const cards = document.querySelectorAll(
-    ".course-card, .feature-item"
-  );
-
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    cards.forEach(card => {
-      card.style.opacity = "0";
-      card.style.transform = "translateY(20px)";
-      card.style.transition =
-        "opacity 0.5s ease, transform 0.5s ease";
-
-      observer.observe(card);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
     });
-  } else {
-    cards.forEach(card => {
-      card.classList.add("visible");
-    });
+    document.querySelectorAll(".course-card, .feature-item")
+      .forEach(card => observer.observe(card));
   }
 
-
-  // ==========================================
-  // ESTILOS AUXILIARES
-  // ==========================================
+  main.addEventListener("pointermove", event => {
+    if (motion.matches || event.pointerType !== "mouse") return;
+    const card = event.target.closest(".course-card, .subject-item, .module-active, .topic-card");
+    if (!card) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+    card.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+  });
 
   const style = document.createElement("style");
 
   style.textContent = `
-    .course-card.visible,
-    .feature-item.visible {
-      opacity: 1 !important;
-      transform: translateY(0) !important;
-    }
-
     .module-card:disabled {
       cursor: not-allowed;
       opacity: 0.6;
