@@ -783,9 +783,7 @@ document.addEventListener("DOMContentLoaded", () => {
     view.innerHTML = `
       <div class="course-view-inner">
 
-        <button class="back-button" id="back-home">
-          ← Volver a cursos
-        </button>
+        ${lessonPath(courseName)}
 
         <span class="eyebrow">CURSO</span>
 
@@ -821,9 +819,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    view.querySelector("#back-home")
-      .addEventListener("click", () => navigate("cursos"));
-
     view.querySelectorAll(".module-card")
       .forEach(card => {
         card.addEventListener("click", () => {
@@ -855,9 +850,7 @@ document.addEventListener("DOMContentLoaded", () => {
     view.innerHTML = `
       <div class="course-view-inner">
 
-        <button class="back-button" id="back-course">
-          ← Volver a módulos
-        </button>
+        ${lessonPath(courseName, moduleNumber)}
 
         <span class="eyebrow">
           ${courseName.toUpperCase()}
@@ -908,11 +901,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    view.querySelector("#back-course")
-      .addEventListener("click", () => {
-        navigateCourse(courseName);
-      });
-
     view.querySelectorAll(".topic-card")
       .forEach(card => {
         card.addEventListener("click", () => {
@@ -942,13 +930,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function lessonPath(courseName, moduleNumber, title) {
     const coursePath = `#curso/${encodeURIComponent(courseName)}`;
+    const items = [
+      { label: "Cursos", href: "#cursos" },
+      { label: courseName, href: coursePath }
+    ];
+
+    if (moduleNumber !== undefined) {
+      items.push({ label: `Módulo ${moduleNumber}`, href: `${coursePath}/${moduleNumber}` });
+    }
+
+    if (title !== undefined) items.push({ label: title });
 
     return `
       <nav class="lesson-path" aria-label="Ruta de estudio">
         <ol>
-          <li><a href="${coursePath}">${courseName}</a></li>
-          <li><a href="${coursePath}/${moduleNumber}">Módulo ${moduleNumber}</a></li>
-          <li aria-current="page">${title}</li>
+          ${items.map(({ label, href }, index) => index === items.length - 1
+            ? `<li aria-current="page">${label}</li>`
+            : `<li><a href="${href}">${label}</a></li>`).join("")}
         </ol>
       </nav>
     `;
