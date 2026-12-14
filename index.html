@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="style.css?v=movimiento1">
   <link rel="stylesheet" href="efectos.css?v=1">
   <script defer src="efectos.js?v=1"></script>
+  <link rel="stylesheet" href="portada.css?v=orbita1">
+  <script defer src="portada.js?v=orbita1"></script>
 </head>
 
 <body>
@@ -56,105 +58,25 @@
 
     <section class="hero" id="inicio">
 
-      <div class="math-sky" aria-hidden="true">
-        <canvas id="constellation"></canvas>
-        <span>∑</span><span>π</span><span>√x</span>
-        <span>∞</span><span>Δ</span><span>∫</span>
-      </div>
+      <div class="math-sky" aria-hidden="true"><canvas id="constellation"></canvas></div>
       <div class="hero-content">
-
-        <span class="eyebrow">
-          ACADEMIA PREUNIVERSITARIA
-        </span>
-
-        <h1>
-          Prepárate hoy.
-          <span>Ingresa mañana.</span>
-        </h1>
-
-        <p>
-          Aprende, practica y prepárate para tu examen de admisión
-          con una plataforma clara, moderna y gratuita.
-        </p>
-
+        <span class="eyebrow">Academia preuniversitaria</span>
+        <h1>Prepárate hoy.<span>Ingresa mañana.</span></h1>
+        <p>Elige una materia y sigue las clases en video a tu ritmo. Prepárate gratis para tu examen de admisión.</p>
         <div class="hero-buttons">
-
-          <a href="#cursos" class="button button-primary">
-            Empezar a estudiar
-          </a>
-
-          <a href="#nosotros" class="button button-secondary">
-            Conocer Aula Pre
-          </a>
-
+          <a href="#cursos" class="button button-primary">Explorar cursos</a>
+          <a href="#nosotros" class="button button-secondary">Cómo funciona</a>
         </div>
-
       </div>
-
-
-      <!-- TARJETA VISUAL -->
-
-      <div class="study-card">
-
-        <div class="study-card-header">
-
-          <div class="study-title">
-            <span class="study-icon">📚</span>
-
-            <div>
-              <strong>Accesos rápidos</strong>
-              <small id="course-summary"></small>
-            </div>
-          </div>
-
-
-        </div>
-
-
-        <a class="subject-item" href="#curso/%C3%81lgebra" data-course="Álgebra">
-
-          <span class="subject-icon">
-            ∑
-          </span>
-
-          <div>
-            <strong>Álgebra</strong>
-            <small>Ecuaciones y polinomios</small>
-          </div>
-
-        </a>
-
-
-        <a class="subject-item" href="#curso/F%C3%ADsica" data-course="Física">
-
-          <span class="subject-icon">
-            F
-          </span>
-
-          <div>
-            <strong>Física</strong>
-            <small>Movimiento y dinámica</small>
-          </div>
-
-        </a>
-
-
-        <a class="subject-item" href="#curso/Qu%C3%ADmica" data-course="Química">
-
-          <span class="subject-icon">
-            ⚗
-          </span>
-
-          <div>
-            <strong>Química</strong>
-            <small>Materia y estructura atómica</small>
-          </div>
-
-        </a>
-
-
-      </div>
-
+      <nav class="orbit" aria-label="Accesos rápidos a los cursos">
+        <canvas id="planet" aria-hidden="true"></canvas>
+          <a href="#curso/%C3%81lgebra" data-course="Álgebra"><b aria-hidden="true">∑</b>Álgebra</a>
+          <a href="#curso/Aritm%C3%A9tica" data-course="Aritmética"><b aria-hidden="true">%</b>Aritmética</a>
+          <a href="#curso/Geometr%C3%ADa" data-course="Geometría"><b aria-hidden="true">△</b>Geometría</a>
+          <a href="#curso/F%C3%ADsica" data-course="Física"><b aria-hidden="true">λ</b>Física</a>
+          <a href="#curso/Qu%C3%ADmica" data-course="Química"><b aria-hidden="true">H₂</b>Química</a>
+          <a href="#curso/Comunicaci%C3%B3n" data-course="Comunicación"><b aria-hidden="true">Aa</b>Comunicación</a>
+      </nav>
     </section>
 
 
@@ -165,23 +87,12 @@
     <section class="section courses" id="cursos">
 
       <div class="section-header">
-
-        <span class="eyebrow">
-          ÁREAS DE ESTUDIO
-        </span>
-
-        <h2>
-          Elige una materia y comienza
-        </h2>
-
-        <p>
-          Seis áreas fundamentales para construir
-          una preparación completa.
-        </p>
-
+        <div>
+          <span class="eyebrow">Áreas de estudio</span>
+          <h2>Elige tu materia</h2>
+        </div>
+        <small id="course-summary"></small>
       </div>
-
-
       <div class="course-grid">
 
 
@@ -205,9 +116,7 @@
             y resolución de problemas.
           </p>
 
-          <span class="course-link">
-            Ver curso →
-          </span>
+          <span class="course-link">Ver curso</span>
 
         </a>
 
@@ -233,9 +142,7 @@
             porcentajes y razonamiento.
           </p>
 
-          <span class="course-link">
-            Ver curso →
-          </span>
+          <span class="course-link">Ver curso</span>
 
         </a>
 
@@ -260,9 +167,7 @@
             y relaciones.
           </p>
 
-          <span class="course-link">
-            Ver curso →
-          </span>
+          <span class="course-link">Ver curso</span>
 
         </a>
 
@@ -287,9 +192,7 @@
             resolución de problemas.
           </p>
 
-          <span class="course-link">
-            Ver curso →
-          </span>
+          <span class="course-link">Ver curso</span>
 
         </a>
 
@@ -314,9 +217,7 @@
             enlaces y reacciones.
           </p>
 
-          <span class="course-link">
-            Ver curso →
-          </span>
+          <span class="course-link">Ver curso</span>
 
         </a>
 
@@ -341,9 +242,7 @@
             y razonamiento verbal.
           </p>
 
-          <span class="course-link">
-            Ver curso →
-          </span>
+          <span class="course-link">Ver curso</span>
 
         </a>
 
@@ -359,79 +258,22 @@
     <section class="section about" id="nosotros">
 
       <div class="about-content">
-
-        <span class="eyebrow">
-          SOBRE AULA PRE
-        </span>
-
-        <h2>
-          Estudia de forma clara,
-          ordenada y gratuita.
-        </h2>
-
-        <p>
-          Aula Pre está pensada para reunir clases,
-          teoría, ejercicios, materiales y simulacros
-          en un solo lugar.
-        </p>
-
+        <span class="eyebrow">Cómo funciona</span>
+        <h2>Tu estudio, paso a paso.</h2>
+        <p>En Aula Pre puedes empezar por el tema que necesitas y volver a cada clase cuando quieras.</p>
+        <a class="button button-primary" href="#cursos">Ver las materias</a>
       </div>
-
-
       <div class="feature-list">
-
-        <div class="feature-item">
-
-          <span class="feature-number">
-            01
-          </span>
-
-          <div>
-            <strong>Aprende</strong>
-
-            <small>
-              Estudia cada tema paso a paso.
-            </small>
-          </div>
-
+        <div class="feature-item"><span class="feature-number">01</span>
+          <div><strong>Elige un curso</strong><small>Entra desde la esfera o desde las tarjetas.</small></div>
         </div>
-
-
-        <div class="feature-item">
-
-          <span class="feature-number">
-            02
-          </span>
-
-          <div>
-            <strong>Practica</strong>
-
-            <small>
-              Refuerza lo aprendido con ejercicios.
-            </small>
-          </div>
-
+        <div class="feature-item"><span class="feature-number">02</span>
+          <div><strong>Busca tu tema</strong><small>Abre un módulo disponible para ver sus lecciones.</small></div>
         </div>
-
-
-        <div class="feature-item">
-
-          <span class="feature-number">
-            03
-          </span>
-
-          <div>
-            <strong>Prepárate</strong>
-
-            <small>
-              Pon a prueba tus conocimientos.
-            </small>
-          </div>
-
+        <div class="feature-item"><span class="feature-number">03</span>
+          <div><strong>Estudia a tu ritmo</strong><small>Pausa el video, repite los ejemplos y vuelve al módulo para continuar.</small></div>
         </div>
-
       </div>
-
     </section>
 
   </main>
@@ -455,6 +297,7 @@
 
     </div>
 
+    <a class="top-link" href="#inicio">Volver al inicio</a>
     <small>
       © 2026 Aula Pre
     </small>

@@ -1,0 +1,230 @@
+/* Reglas exclusivas de la portada. */
+body:has(.hero:not([hidden])) {
+  --page-width: min(1180px, 91%);
+  --ink: #112348;
+  --accent: #2452cf;
+  --mist: #e5edff;
+  --panel: rgb(255 255 255 / .85);
+  --edge: #d7e1f4;
+  --copy: #485b77;
+  color: var(--ink);
+  background: #f6f9ff;
+}
+[data-theme="dark"] body:has(.hero:not([hidden])) {
+  --ink: #f0f6ff;
+  --accent: #93c1ff;
+  --copy: #b6c7df;
+  --edge: #2a405e;
+  --mist: #152b50;
+  --panel: rgb(15 29 51 / .88);
+  background: #081222;
+}
+body:has(.hero:not([hidden])) .navbar {
+  width: var(--page-width);
+  margin: 16px auto 0;
+  top: 12px;
+  height: 70px;
+  padding: 0 16px 0 22px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px #091f500a;
+  transition: height .28s, box-shadow .28s;
+}
+body:has(.hero:not([hidden])) .navbar.compact {
+  height: 62px;
+  box-shadow: 0 10px 30px #071b4117;
+}
+body:has(.hero:not([hidden])) .logo { letter-spacing: -.045em; }
+body:has(.hero:not([hidden])) .nav-links a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+}
+body:has(.hero:not([hidden])) .nav-button,
+.hero .button-primary, .about .button-primary {
+  background: linear-gradient(120deg,#2457df,#2545bd);
+  box-shadow: inset 0 1px 1px #ffffff36, 0 7px 18px #1e53d52b;
+  color: white;
+}
+.hero {
+  width: var(--page-width);
+  grid-template-columns: 1.02fr 1fr;
+  min-height: min(640px, 48vw);
+  gap: 0;
+  padding: 34px 0 50px;
+  background: none;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -86px calc(50% - 50vw) 0;
+  z-index: -2;
+  background: radial-gradient(ellipse 43% 72% at 76% 51%,#5ae3ef38,transparent 75%),
+              radial-gradient(ellipse 48% 86% at 65% 45%,#7276fc29,transparent 74%),
+              radial-gradient(ellipse 34% 53% at 10% 5%,#6eaeff1f,transparent);
+  pointer-events: none;
+}
+body:has(.hero:not([hidden])) main { overflow: clip; }
+.hero .math-sky { opacity: .57; mask-image: linear-gradient(90deg,#0002,#000 65%); }
+.hero .eyebrow, .section .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: .77rem;
+  letter-spacing: .15em;
+  font-weight: 750;
+}
+.hero .eyebrow::before,.section .eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+.hero h1 {
+  font-size: clamp(2.75rem,5.1vw,4.35rem);
+  letter-spacing: -.065em;
+  line-height: 1.065;
+  margin: 21px 0;
+  font-weight: 800;
+}
+.hero h1 span {
+  color: var(--accent);
+  background: linear-gradient(104deg,#164dc6 10%,#4d46d4 89%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: .08em;
+}
+[data-theme="dark"] .hero h1 span { background-image: linear-gradient(110deg,#76d8fc,#b2a1ff); }
+.hero-content > p, .about-content p {
+  max-width: 455px;
+  color: var(--copy);
+  font-size: clamp(1rem,1.38vw,1.16rem);
+  margin: 0;
+  line-height: 1.65;
+}
+.hero-buttons { margin-top: 28px; }
+.hero .button,.about .button { display:inline-flex; align-items:center; min-height:50px; padding:12px 21px; border-radius:14px; }
+.hero .button-secondary { background:var(--panel); border-color:var(--edge); }
+.orbit {
+  position:relative;
+  width:100%;
+  aspect-ratio:1.15;
+  isolation:isolate;
+}
+#planet { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; }
+.orbit a {
+  position:absolute;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 13px 7px 8px;
+  min-height:44px;
+  font-size:clamp(.83rem,1.1vw,.94rem);
+  font-weight:650;
+  border-radius:16px;
+  border:1px solid var(--edge);
+  background:var(--panel);
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 22px #09276814,inset 0 1px #ffffff20;
+  transition:transform .25s, border-color .25s,box-shadow .25s;
+}
+.orbit b {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  font-size:1rem;
+  color:var(--course-accent);
+  background:color-mix(in srgb,var(--course-accent) 12%,transparent);
+  border-radius:10px;
+}
+.orbit a:nth-of-type(1){left:13%;top:12%}
+.orbit a:nth-of-type(2){right:9%;top:15%}
+.orbit a:nth-of-type(3){right:0;top:49%}
+.orbit a:nth-of-type(4){left:0;top:49%}
+.orbit a:nth-of-type(5){left:13%;bottom:10%}
+.orbit a:nth-of-type(6){right:9%;bottom:13%}
+.orbit a:is(:hover,:focus-visible) {
+  border-color:var(--course-accent);
+  box-shadow:0 12px 30px color-mix(in srgb,var(--course-accent) 20%,transparent);
+  transform:translateY(-4px);
+}
+.section.courses,.section.about { width:var(--page-width); background:transparent; border-top:1px solid var(--edge); padding:64px 0 78px; }
+.courses .section-header {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  text-align:left;
+  max-width:none;
+  gap:16px;
+  margin-bottom:30px;
+}
+.section-header h2, .about-content h2 {
+  font-size:clamp(2rem,3.7vw,3rem);
+  line-height:1.1;
+  letter-spacing:-.055em;
+  margin:10px 0 0;
+}
+#course-summary { color:var(--copy); font-size:.94rem; margin-bottom:3px; }
+.courses .course-card {
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 7px 22px #0c245108;
+}
+.courses .course-card:is(:hover,:focus-visible) { box-shadow:var(--shadow); }
+.courses .course-card h3 { font-size:1.5rem; letter-spacing:-.035em; }
+.courses .course-card p { font-size:1rem; color:var(--copy); line-height:1.55; min-height:4.65em; }
+.courses .course-link { font-size:.95rem; }
+.courses .course-link::after { content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:9px; }
+.about-content p { margin:20px 0 26px; }
+.about .feature-item { border:1px solid var(--edge); border-radius:18px; }
+.about .feature-item small { color:var(--copy); font-size:.96rem; line-height:1.5; }
+.about .feature-number { flex:none; }
+.top-link { color:#dbe8ff; font-size:.95rem; }
+.top-link:hover { text-decoration:underline; }
+body:has(.hero[hidden]) .top-link {display:none;}
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before { animation: aurora 11s ease-in-out infinite alternate; }
+  @keyframes aurora { to { background-position: 5vw 3vh,-6vw -2vh,1vw 2vh; } }
+  body:has(.hero:not([hidden])) .logo-mark { animation: markIn .65s ease-out; }
+  @keyframes markIn { from { opacity:0; transform:scale(.75) rotate(-10deg); } }
+}
+@media (max-width:960px) {
+  .hero { grid-template-columns:1fr; padding:56px 0 12px; }
+  .hero-content { margin:auto; text-align:center; }
+  .hero-content > p { margin:auto; }
+  .hero h1 {font-size:clamp(2.5rem,7.9vw,4.25rem);}
+  .hero-buttons { justify-content:center; }
+  .orbit { max-width:540px; margin:0 auto; }
+  .section.about { gap:36px; }
+}
+@media (max-width:700px) {
+  body:has(.hero:not([hidden])) .navbar { top:8px; margin-top:8px; padding:0 10px; height:60px; border-radius:17px; }
+  body:has(.hero:not([hidden])) .nav-links { display:none; }
+  .hero { padding-top:44px; }
+  .hero .button {font-size:.9rem; padding:11px 14px; min-height:46px;}
+  .hero h1 {font-size:clamp(2.05rem,10.6vw,3.4rem);}
+  .hero-content > p {font-size:1rem;}
+  .orbit { margin-top:14px; aspect-ratio:1; }
+  .orbit a { font-size:.78rem; min-height:44px; gap:4px; padding:5px 8px 5px 5px; border-radius:13px; }
+  .orbit b {width:23px;height:26px;font-size:.85rem;}
+  .orbit a:nth-of-type(1),.orbit a:nth-of-type(5) {left:4%;}
+  .orbit a:nth-of-type(2),.orbit a:nth-of-type(6) {right:2%;}
+  .courses .section-header {align-items:start; flex-direction:column; gap:8px;}
+  .section.courses,.section.about {padding:40px 0;}
+  .courses .course-card p {min-height:auto;}
+  .courses .course-card {padding:22px;}
+}
+@media (max-width:380px) {
+  .hero-buttons { flex-direction:column; align-items:stretch; }
+  .hero-buttons .button {justify-content:center;}
+  body:has(.hero:not([hidden])) .logo {font-size:17px;gap:5px;}
+  body:has(.hero:not([hidden])) .nav-button {padding:9px 10px;}
+}
+@media (forced-colors:active) {
+  .hero h1 span {-webkit-text-fill-color:currentColor;}
+}
