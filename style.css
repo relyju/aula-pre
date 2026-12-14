@@ -466,13 +466,18 @@ button {
 /* COURSE CARD */
 
 .course-card {
+  position: relative;
+  background-image: radial-gradient(ellipse at top right,
+    color-mix(in srgb, var(--course-accent, var(--blue)) 13%, transparent),
+    transparent 68%);
+
   padding: 24px;
 
   border: 1px solid var(--border);
 
   border-radius: 18px;
 
-  background: var(--white);
+  background-color: var(--white);
 
   transition:
     transform 0.25s ease,
@@ -1476,3 +1481,30 @@ button.review-button:hover {
   .navbar .logo { gap: 7px; font-size: 18px; }
   .nav-actions { gap: 5px; }
 }
+
+.course-art {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  width: min(48%, 158px);
+  height: 74px;
+  pointer-events: none;
+  color: var(--course-accent, var(--blue));
+  opacity: .68;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.course-art text {
+  fill: currentColor;
+  stroke: none;
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  font-weight: 600;
+  font-size: 21px;
+}
+.course-art text[font-size="13"] { font-size: 13px; }
+.course-art text[font-size="14"] { font-size: 14px; }
+.course-art text[font-size="24"] { font-size: 24px; }
+[data-theme="dark"] .course-art { opacity: .76; }
